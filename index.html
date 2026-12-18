@@ -17,18 +17,19 @@
 :root{
   color-scheme:dark;
   --bg1:#1a1f3d;--bg2:#2b1f45;--surface:#262c52cc;--surface2:#323a68;--text:#eef0ff;--muted:#a3a9d6;
-  --in:#5eead4;--out:#ff8f7e;--accent:#8b9bff;--line:#ffffff1a;--shadow:0 10px 30px #0006;
+  --in:#5eead4;--out:#ff8f7e;--accent:#8b9bff;--line:#ffffff1a;--shadow:0 6px 16px #0004;--bar:#262c52f2;
   box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
 }
 :root[data-theme="light"]{
   color-scheme:light;
   --bg1:#eef0ff;--bg2:#f6eaff;--surface:#ffffffcc;--surface2:#e4e8ff;--text:#1d2146;--muted:#5d6392;
-  --in:#0f9b8a;--out:#e0553f;--accent:#4d5fe0;--line:#1d21461a;--shadow:0 10px 30px #4d5fe033;
+  --in:#0f9b8a;--out:#e0553f;--accent:#4d5fe0;--line:#1d21461a;--shadow:0 6px 16px #4d5fe022;--bar:#fffffff2;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
 body{margin:0;min-height:100%;font-family:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--text);
-  background:linear-gradient(160deg,var(--bg1),var(--bg2)) fixed;background-color:var(--bg1)}
+  background:var(--bg1)}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(160deg,var(--bg1),var(--bg2))}
 #app{max-width:480px;margin:0 auto;padding:18px 16px 110px}
 header{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
 h1{font-size:22px;margin:0;font-weight:800;letter-spacing:-.3px}
@@ -36,7 +37,7 @@ h1{font-size:22px;margin:0;font-weight:800;letter-spacing:-.3px}
 .month{display:flex;align-items:center;justify-content:center;gap:14px;margin-bottom:14px;color:var(--muted);font-weight:600}
 .month button{background:none;border:0;color:var(--text);font-size:22px;padding:4px 10px;cursor:pointer}
 .month span{min-width:140px;text-align:center;color:var(--text)}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:18px;box-shadow:var(--shadow);backdrop-filter:blur(12px);margin-bottom:14px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:18px;box-shadow:var(--shadow);margin-bottom:14px}
 .bal small{color:var(--muted);font-weight:600}
 .bal .big{font-size:34px;font-weight:800;letter-spacing:-1px;margin:4px 0 14px}
 .row2{display:flex;gap:10px}
@@ -79,8 +80,8 @@ h2{font-size:15px;margin:18px 4px 10px;color:var(--muted);font-weight:600}
 .leg .p{color:var(--muted);font-size:12px;margin-right:6px}
 .leg .v{font-weight:700;font-size:14px}
 nav{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:center;padding:0 16px calc(12px + env(safe-area-inset-bottom,0px));pointer-events:none}
-.bar{pointer-events:auto;width:100%;max-width:440px;display:flex;align-items:center;justify-content:space-around;background:var(--surface);backdrop-filter:blur(16px);border:1px solid var(--line);border-radius:26px;padding:8px;box-shadow:var(--shadow)}
-.bar button.t{background:none;border:0;color:var(--muted);font-family:inherit;font-weight:600;font-size:11px;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 14px;border-radius:16px;cursor:pointer}
+.bar{pointer-events:auto;width:100%;max-width:440px;display:flex;align-items:center;justify-content:space-around;background:var(--bar);border:1px solid var(--line);border-radius:26px;padding:8px;box-shadow:var(--shadow)}
+.bar button.t{background:none;border:0;color:var(--muted);font-family:inherit;font-weight:600;font-size:10.5px;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 7px;border-radius:16px;cursor:pointer}
 .bar button.t span{font-size:20px}
 .bar button.t.on{color:var(--text);background:var(--surface2)}
 .fab{width:56px;height:56px;border-radius:50%;border:0;background:linear-gradient(135deg,var(--accent),#c58bff);color:#fff;font-size:30px;margin-top:-30px;box-shadow:0 8px 22px #8b9bff66;cursor:pointer}
@@ -119,11 +120,20 @@ nav{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:center;p
 #rcImg{width:100%;display:block;border-radius:14px;margin-bottom:12px}
 .yc h5{margin:18px 0 2px;font-size:15px;font-weight:800}
 .drow.tt{font-weight:800}.drow.tt span{color:var(--text)}
+.lb{display:block;color:var(--muted);font-size:12px;font-weight:700;margin:4px 2px 6px}
+.qrow{display:flex;gap:8px;margin-bottom:8px}.qrow .f{margin:0;min-width:0}.qrow select{flex:1.2}.qrow input{flex:1}
+.qx{border:0;background:var(--surface);color:var(--out);border-radius:12px;width:42px;font-size:20px;cursor:pointer}
+.cap{height:14px;border-radius:99px;background:var(--surface2);overflow:hidden;margin-top:10px}
+.cap i{display:block;height:100%;border-radius:99px;width:100%;transform:scaleX(0);transform-origin:left;will-change:transform;background:var(--accent);transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+.qc{margin-bottom:12px}.qh{display:flex;justify-content:space-between;align-items:center;gap:10px}.qh b{font-size:15px}
+.qs{color:var(--muted);font-size:12px;font-weight:600;margin-top:6px}.qbig{font-size:32px;font-weight:800;letter-spacing:-1px}
+.ok{color:var(--in)}.bad{color:var(--out)}
+.chipd{font-size:11px;font-weight:800;padding:4px 10px;border-radius:99px;background:var(--surface2);border:0;color:var(--text);font-family:inherit}
 .toast{position:fixed;left:50%;bottom:100px;transform:translateX(-50%);background:var(--text);color:var(--bg1);padding:10px 16px;border-radius:14px;font-weight:700;font-size:13px;opacity:0;pointer-events:none;transition:.3s;z-index:30}
 .toast.show{opacity:1}
 .hide{display:none}
 section.enter{animation:pg .38s cubic-bezier(.2,.8,.2,1)}
-@keyframes pg{from{opacity:0;transform:translateX(var(--dx,0px)) scale(.98)}to{opacity:1;transform:none}}
+@keyframes pg{from{opacity:0;transform:translateX(var(--dx,0px))}to{opacity:1;transform:none}}
 @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 .enter .tx,.enter .leg{animation:rise .45s cubic-bezier(.2,.8,.2,1) both}
 .enter .tx:nth-child(2),.enter .leg:nth-child(2){animation-delay:.06s}
@@ -164,6 +174,8 @@ section.enter{animation:pg .38s cubic-bezier(.2,.8,.2,1)}
     </div>
   </section>
 
+  <section id="v-quest" class="hide"><div id="qBody"></div></section>
+
   <section id="v-set" class="hide">
     <div class="card">
       <h3 style="margin-top:0">Cadangan data</h3>
@@ -180,6 +192,7 @@ section.enter{animation:pg .38s cubic-bezier(.2,.8,.2,1)}
   <button class="t on" data-v="home"><span>🏠</span>Beranda</button>
   <button class="t" data-v="sum"><span>📊</span>Ringkasan</button>
   <button class="fab" id="fab" aria-label="Tambah transaksi">+</button>
+  <button class="t" data-v="quest"><span>🎯</span>Misi</button>
   <button class="t" data-v="set"><span>💾</span>Cadangan</button>
 </div></nav>
 
@@ -209,6 +222,17 @@ section.enter{animation:pg .38s cubic-bezier(.2,.8,.2,1)}
   <button class="btn2" id="rcShare" style="margin-top:10px">Bagikan</button>
   <p class="note" style="margin:0 0 10px">Kalau tombol simpan tidak bekerja di browsermu, tahan gambar di atas lalu pilih simpan gambar.</p>
   <button class="btn2" id="rcClose">Tutup</button>
+</div></div>
+<div class="sheet-bg" id="qBg"><div class="sheet">
+  <h3>Gaji &amp; alokasi</h3>
+  <label class="lb">Gaji per bulan (kosong = otomatis dari catatan Gaji)</label><input class="f" id="qSal" inputmode="numeric" placeholder="Rp 0" autocomplete="off">
+  <label class="lb">Tanggal gajian (kosong = otomatis dari tanggal catatan Gaji)</label><input class="f" id="qDay" type="number" min="1" max="31" placeholder="mis. 25">
+  <label class="lb">Toleransi gaji telat</label><div class="chips" id="qDel"></div>
+  <label class="lb">Alokasi wajib tiap gajian</label>
+  <div id="qRows"></div>
+  <button class="btn2" id="qAdd">+ Tambah alokasi</button>
+  <p class="note" id="qFree"></p>
+  <button class="save" id="qSave">Simpan</button>
 </div></div>
 <div class="toast" id="toast"></div>
 
@@ -240,7 +264,7 @@ function render(anim){
   $("#list").innerHTML=m.length?m.map((t,i)=>{const c=catInfo(t.k,t.c);const hd=(i===0||m[i-1].d!==t.d)?`<div class="dh">${fmtD(t.d)}</div>`:"";
     return hd+`<div class="tx" data-id="${t.id}"><div class="ico">${c[1]}</div><div class="m"><b>${c[0]}</b><small>${t.n?esc(t.n):"-"}</small></div><div class="amt ${t.k}">${t.k==="in"?"+":"−"}${rp(t.a)}</div></div>`+((i===m.length-1||m[i+1].d!==t.d)?dayFoot(m,t.d):"")}).join("")
     :`<div class="empty">Belum ada catatan di bulan ini.<br>Ketuk tombol + untuk mulai mencatat.</div>`;
-  renderSum(m,anim&&view==="sum");
+  renderSum(m,anim&&view==="sum");renderQuest();
 }
 function renderSum(m,anim){
   const items=m.filter(t=>t.k===sumK), tot=items.reduce((a,t)=>a+t.a,0), by={};
@@ -263,10 +287,10 @@ $("#svg").onclick=e=>{const c=e.target.closest("circle[data-n]");if(c)pick(c.dat
 
 document.querySelectorAll("nav .t").forEach(b=>b.onclick=()=>{
   view=b.dataset.v;document.querySelectorAll("nav .t").forEach(x=>x.classList.toggle("on",x===b));
-  const o=["home","sum","set"],ni=o.indexOf(view),dx=ni>=(window.pv||0)?26:-26;window.pv=ni;
+  const o=["home","sum","quest","set"],ni=o.indexOf(view),dx=ni>=(window.pv||0)?26:-26;window.pv=ni;
   o.forEach(v=>{const s=$("#v-"+v);s.classList.toggle("hide",v!==view);s.classList.remove("enter");if(v===view){s.style.setProperty("--dx",dx+"px");void s.offsetWidth;s.classList.add("enter")}});
-  if(view==="sum")renderSum(monthTx(),true);
-  document.querySelector(".month").classList.toggle("hide",view==="set");window.scrollTo(0,0)});
+  if(view==="sum")renderSum(monthTx(),true);if(view==="quest")renderQuest();
+  document.querySelector(".month").classList.toggle("hide",view==="set"||view==="quest");window.scrollTo(0,0)});
 $("#prev").onclick=()=>{cur=new Date(cur.getFullYear(),cur.getMonth()-1,1);selSlice=null;render(true)};
 $("#next").onclick=()=>{cur=new Date(cur.getFullYear(),cur.getMonth()+1,1);selSlice=null;render(true)};
 $("#sumSeg").onclick=e=>{const k=e.target.dataset.k;if(!k)return;sumK=k;selSlice=null;
@@ -344,6 +368,55 @@ $("#rcSave").onclick=()=>{const a=document.createElement("a");a.href=URL.createO
 $("#rcShare").onclick=async()=>{try{await navigator.share({files:[new File([rcBlob],rcName,{type:"image/png"})],title:"Kuitansi Kantong"})}catch(e){}};
 $("#rcClose").onclick=()=>$("#rcBg").classList.remove("show");
 $("#rcBg").onclick=e=>{if(e.target.id==="rcBg")$("#rcBg").classList.remove("show")};
+let cfg={salary:0,day:0,q:[]};
+try{const c=JSON.parse(localStorage.getItem("kantong.cfg")||"null");if(c)cfg=Object.assign(cfg,c)}catch(e){}
+function saveCfg(){try{localStorage.setItem("kantong.cfg",JSON.stringify(cfg))}catch(e){toast("Gagal menyimpan pengaturan")}}
+function payDate(y,m,day){return new Date(y,m,Math.min(day,new Date(y,m+1,0).getDate()))}
+function cycle(){const t=new Date();t.setHours(0,0,0,0);
+  const gl=tx.filter(x=>x.k==="in"&&x.c==="Gaji"&&new Date(x.d+"T00:00")<=t).sort((a,b)=>b.d.localeCompare(a.d)||b.id-a.id)[0];
+  const day=cfg.day||(gl?new Date(gl.d+"T00:00").getDate():0),sal=cfg.salary||(gl?gl.a:0);
+  if(!day||!sal)return null;
+  let s;if(gl)s=new Date(gl.d+"T00:00");else{s=payDate(t.getFullYear(),t.getMonth(),day);if(s>t)s=payDate(t.getFullYear(),t.getMonth()-1,day)}
+  let e=payDate(s.getFullYear(),s.getMonth(),day);if(e<=s)e=payDate(s.getFullYear(),s.getMonth()+1,day);
+  const H=new Date(e.getTime());H.setDate(H.getDate()+(cfg.delay||0));
+  return {s,e,H,t,sal,auto:!!gl,late:t>=e,left:Math.max(1,Math.round((H-t)/864e5))}}
+function renderQuest(){const B=$("#qBody");if(!B)return;
+  const cy=cycle();if(!cy){B.innerHTML=`<div class="card empty">Catat pemasukan kategori Gaji, atau atur gaji dan tanggal gajian secara manual, supaya jatah harian dan misi alokasi bisa dihitung.<br><br><button class="save" id="qOpen">Atur gaji &amp; alokasi</button></div>`;$("#qOpen").onclick=openQ;return}
+  const fm=d=>d.toLocaleDateString("id-ID",{day:"numeric",month:"short"}),S=ymd(cy.s),T=ymd(cy.t),ex=tx.filter(x=>x.k==="out"&&x.d>=S&&x.d<=T),qc=new Set(cfg.q.map(q=>q.c));
+  let over=0;const rows=cfg.q.map(q=>{const paid=ex.filter(x=>x.c===q.c).reduce((a,x)=>a+x.a,0);over+=Math.max(0,paid-q.a);return {...q,paid}});
+  const budget=cy.sal-cfg.q.reduce((a,q)=>a+q.a,0),disc=ex.filter(x=>!qc.has(x.c));
+  const before=disc.filter(x=>x.d<T).reduce((a,x)=>a+x.a,0),today=disc.filter(x=>x.d===T).reduce((a,x)=>a+x.a,0);
+  const lim=(budget-over-before)/cy.left,rem=lim-today,free=budget-over-before-today,pct=lim>0?Math.min(100,today/lim*100):100;
+  let h=`<div class="card"><div class="qh"><span class="qs" style="margin:0">Gajian berikutnya</span><button class="chipd" id="qOpen">Atur ✏️</button></div>
+  <b style="font-size:17px">${cy.e.toLocaleDateString("id-ID",{day:"numeric",month:"long"})}</b> <span class="qs">· ${cy.late?"gaji belum masuk":Math.round((cy.e-cy.t)/864e5)+" hari lagi"}</span>
+  <div class="qs">${cfg.delay?"Bisa mundur sampai "+fm(cy.H)+" · jatah harian dihitung sampai tanggal itu":"Jatah harian dihitung sampai hari gajian"}</div>
+  <div class="qs">Gaji ${rp(cy.sal)} · ${cy.auto&&!cfg.salary?"terbaca otomatis dari catatan Gaji "+fm(cy.s):"diatur manual"}</div>
+  <div class="qs" style="margin-top:18px">Jatah hari ini</div><div class="qbig ${rem<0?"bad":"ok"}">${rp(Math.max(lim,0))}</div>
+  <div class="cap"><i data-w="${pct}" style="background:${rem<0?"var(--out)":"var(--in)"}"></i></div>
+  <div class="qs">${rem>=0?"Terpakai "+rp(today)+" · sisa "+rp(rem):"Lewat "+rp(-rem)+" dari jatah, jatah hari berikutnya ikut menyesuaikan"}</div>
+  <div class="row2" style="margin-top:14px"><div class="pill"><small>Sisa bebas siklus</small><b class="${free<0?"bad":""}">${free<0?"−":""}${rp(Math.abs(free))}</b></div><div class="pill"><small>Gaji − alokasi</small><b class="${budget<0?"bad":""}">${budget<0?"−":""}${rp(Math.abs(budget))}</b></div></div></div>
+  <h2>Misi alokasi</h2>`;
+  h+=rows.length?rows.map(q=>{const c=catInfo("out",q.c),p=q.a?q.paid/q.a*100:0,done=q.paid>=q.a;
+    return `<div class="card qc"><div class="qh"><b>${c[1]} ${q.c}</b><span class="chipd ${done?"ok":""}">${done?"Lunas ✓":Math.round(p)+"%"}</span></div><div class="cap"><i data-w="${Math.min(p,100)}" style="background:${c[2]}"></i></div><div class="qs">${rp(q.paid)} dari ${rp(q.a)}${done?"":" · kurang "+rp(q.a-q.paid)}</div></div>`}).join(""):`<div class="empty">Belum ada alokasi. Ketuk Atur untuk menambahkan.</div>`;
+  B.innerHTML=h;$("#qOpen").onclick=openQ;
+  requestAnimationFrame(()=>requestAnimationFrame(()=>B.querySelectorAll("i[data-w]").forEach(i=>i.style.transform="scaleX("+i.dataset.w/100+")")))}
+let qDraft=[],qDelay=0;
+function glA(){const g=tx.filter(x=>x.k==="in"&&x.c==="Gaji").sort((a,b)=>b.d.localeCompare(a.d)||b.id-a.id)[0];return g?g.a:0}
+function drawDel(){$("#qDel").innerHTML=[0,1,2,3,4,5].map(n=>`<button class="chip ${n===qDelay?"on":""}" data-d="${n}">${n?n+" hari":"Tidak ada"}</button>`).join("")}
+$("#qDel").onclick=e=>{const b=e.target.closest(".chip");if(b){qDelay=+b.dataset.d;drawDel()}};
+function openQ(){$("#qSal").value=cfg.salary?"Rp "+cfg.salary.toLocaleString("id-ID"):"";$("#qDay").value=cfg.day||"";qDelay=cfg.delay||0;drawDel();qDraft=cfg.q.map(q=>({...q}));drawQ();$("#qBg").classList.add("show")}
+function qCalc(){const sal=+($("#qSal").value.replace(/\D/g,""))||glA(),f=sal-qDraft.reduce((a,q)=>a+(q.a||0),0);$("#qFree").innerHTML=`Sisa untuk dipakai bebas: <b class="${f<0?"bad":"ok"}">${f<0?"−":""}${rp(Math.abs(f))}</b>`}
+function drawQ(){$("#qRows").innerHTML=qDraft.map((q,i)=>`<div class="qrow"><select class="f" data-i="${i}" data-f="c">${CATS.out.map(c=>`<option ${c[0]===q.c?"selected":""}>${c[0]}</option>`).join("")}</select><input class="f" inputmode="numeric" data-i="${i}" data-f="a" placeholder="Rp 0" value="${q.a?"Rp "+q.a.toLocaleString("id-ID"):""}"><button class="qx" data-x="${i}">×</button></div>`).join("");qCalc()}
+$("#qRows").oninput=e=>{const t=e.target,i=t.dataset.i;if(i==null)return;
+  if(t.dataset.f==="a"){const v=t.value.replace(/\D/g,"");t.value=v?"Rp "+(+v).toLocaleString("id-ID"):"";qDraft[i].a=+v||0}else qDraft[i].c=t.value;qCalc()};
+$("#qRows").onclick=e=>{const x=e.target.dataset.x;if(x!=null){qDraft.splice(x,1);drawQ()}};
+$("#qAdd").onclick=()=>{const u=new Set(qDraft.map(q=>q.c));qDraft.push({c:(CATS.out.find(c=>!u.has(c[0]))||CATS.out[0])[0],a:0});drawQ()};
+$("#qSal").oninput=e=>{const v=e.target.value.replace(/\D/g,"");e.target.value=v?"Rp "+(+v).toLocaleString("id-ID"):"";qCalc()};
+$("#qSave").onclick=()=>{const sal=+($("#qSal").value.replace(/\D/g,"")),day=+$("#qDay").value;
+  if($("#qDay").value&&!(day>=1&&day<=31)){toast("Tanggal harus 1–31");return}
+  const m={};qDraft.forEach(q=>{if(q.a>0)m[q.c]=(m[q.c]||0)+q.a});
+  cfg={salary:sal,day,delay:qDelay,q:Object.entries(m).map(([c,a])=>({c,a}))};saveCfg();$("#qBg").classList.remove("show");renderQuest();toast("Pengaturan tersimpan")};
+$("#qBg").onclick=e=>{if(e.target.id==="qBg")$("#qBg").classList.remove("show")};
 function drawCats(){catSel=CATS[typeK][0][0];
   $("#cats").innerHTML=CATS[typeK].map(c=>`<button class="chip ${c[0]===catSel?"on":""}" data-c="${c[0]}">${c[1]} ${c[0]}</button>`).join("")}
 $("#cats").onclick=e=>{const c=e.target.closest(".chip");if(!c)return;catSel=c.dataset.c;
@@ -361,9 +434,9 @@ $("#save").onclick=()=>{
   if(editId){const i=tx.findIndex(t=>t.id===editId);if(i>-1)tx[i]={...tx[i],...rec}}else tx.push({id:Date.now(),...rec});
   save();cur=new Date(d+"T00:00");cur.setDate(1);selSlice=null;render();$("#bg").classList.remove("show");toast(editId?"Perubahan disimpan":"Tersimpan");if(editId)fillDetail(editId);editId=null};
 
-$("#bkCopy").onclick=async()=>{const s=JSON.stringify(tx);
+$("#bkCopy").onclick=async()=>{const s=JSON.stringify({tx,cfg});
   try{await navigator.clipboard.writeText(s);toast("Cadangan disalin")}catch(e){$("#bkText").value=s;$("#bkText").select();toast("Salin teks di kolom bawah")}};
-$("#bkRestore").onclick=()=>{try{const a=JSON.parse($("#bkText").value);if(!Array.isArray(a))throw 0;
+$("#bkRestore").onclick=()=>{try{let a=JSON.parse($("#bkText").value);if(!Array.isArray(a)){if(a&&Array.isArray(a.tx)){if(a.cfg){cfg=a.cfg;saveCfg()}a=a.tx}else throw 0}
   const ids=new Set(tx.map(t=>t.id));a.forEach(t=>{if(t&&t.id&&t.a&&t.d&&!ids.has(t.id))tx.push(t)});save();render();toast("Data dipulihkan")}catch(e){toast("Format cadangan tidak valid")}};
 $("#bkClear").onclick=()=>{const b=$("#bkClear");if(b.dataset.ok){tx=[];save();render();b.textContent="Hapus semua data";delete b.dataset.ok;toast("Semua data dihapus")}
   else{b.dataset.ok=1;b.textContent="Ketuk sekali lagi untuk konfirmasi";setTimeout(()=>{b.textContent="Hapus semua data";delete b.dataset.ok},3000)}};
